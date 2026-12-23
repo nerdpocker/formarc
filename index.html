@@ -292,7 +292,7 @@ const used={};
 ITEMS.forEach(([name,c,m],k)=>{const b=el('button',name,$('picks'));b.onclick=()=>{
  used[k]=spots[k]||[];
  b.disabled=true;$('msg').textContent=m;
- if(Object.keys(used).length==ITEMS.length)$('msg').textContent=m+' The tree looks so pretty. Thank you for decorating it with me.'}});
+ if(Object.keys(used).length==ITEMS.length)$('msg').textContent=m+''}});
 function grad(a,b,r,c){const g=x.createRadialGradient(a-r*.4,b-r*.4,0,a,b,r*1.15);g.addColorStop(0,c[0]);g.addColorStop(.5,c[1]);g.addColorStop(1,c[2]);return g}
 const GOLD=['#fff6cc','#e8b533','#7a5208'],RED=['#ff9a9a','#c4132a','#4a0410'],PEARL=['#ffffff','#e9dfc8','#8f8262'];
 function path(d,fill){x.beginPath();d();x.fillStyle=fill;x.fill()}
