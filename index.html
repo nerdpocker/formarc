@@ -248,12 +248,12 @@ button:focus:not(:focus-visible){outline:none}
 <script>
 // ===== FOTO & CAPTION: isi src dengan foto kamu =====
 const PHOTOS=[
-{src:'',cap:'us, looking pretty cute together. don’t you think? ♡'},
-{src:'',cap:'there’s my handsome boy! my favorite view, honestly'},
-{src:'',cap:'another us. i’d love a million more moments like this.'},
-{src:'',cap:'excuse me, who gave you permission to look this good?'},
-{src:'',cap:'I wish you could borrow my eyes for a second and see how wonderful you are.'},
-{src:'',cap:'a smile I’ve been missing, a face I’ll always adore.'}];
+{src:'photo1.jpg',cap:'us, looking pretty cute together. don’t you think? ♡'},
+{src:'photo2.jpg',cap:'there’s my handsome boy! my favorite view, honestly'},
+{src:'photo3.jpg',cap:'another us. i’d love a million more moments like this.'},
+{src:'photo4.jpg',cap:'excuse me, who gave you permission to look this good?'},
+{src:'photo5.jpg',cap:'I wish you could borrow my eyes for a second and see how wonderful you are.'},
+{src:'photo6.jpg',cap:'a smile I’ve been missing, a face I’ll always adore.'}];
 const $=i=>document.getElementById(i),el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
 const cv=$('c');let x=cv.getContext('2d');x.scale(2,2);
 const R=(a,b)=>a+Math.random()*(b-a);
@@ -412,4 +412,18 @@ const n=$('snow'),q=n.getContext('2d'),F=Array.from({length:70},()=>[Math.random
 const fit=()=>{n.width=innerWidth;n.height=innerHeight};fit();addEventListener('resize',fit);
 let last=0;
 (function fall(now=0){const k=Math.min(3,(now-last)/16.7);last=now;q.clearRect(0,0,n.width,n.height);q.fillStyle='#ffffffaa';q.beginPath();for(const f of F){f[1]=(f[1]+k*f[2]/1500)%1;const px=f[0]*n.width,py=f[1]*n.height;q.moveTo(px+f[2],py);q.arc(px,py,f[2],0,7)}q.fill();requestAnimationFrame(fall)})();
-</script></body></html>
+</script><audio id="bgm" src="merryxmas.mp3" loop preload="auto" autoplay></audio>
+<button id="snd" type="button" style="position:fixed;z-index:9;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:42px;height:42px;padding:0;background:#ffffff22;border:1px solid #f0c552" aria-label="Music on/off">🔇</button>
+<script>
+const bgm=document.getElementById('bgm'),snd=document.getElementById('snd');
+let muted=false;
+bgm.volume=.6;
+const play=()=>{if(!muted)bgm.play().catch(()=>{})};
+bgm.onplay=()=>snd.textContent='🔊';
+bgm.onpause=()=>snd.textContent='🔇';
+play();
+// kalau autoplay diblokir browser, lagu mulai di sentuhan pertama
+['click','touchend','keydown'].forEach(ev=>document.addEventListener(ev,e=>{if(!snd.contains(e.target))play()},true));
+snd.onclick=()=>{muted=!bgm.paused;muted?bgm.pause():play()};
+</script>
+</body></html>
